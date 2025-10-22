@@ -1,0 +1,53 @@
+<!-- Preload images -->
+<div class="hidden">
+  @for (image of imagesToRender(); track image) {
+    <img [src]="image" alt="Preloading nearby image">
+  }
+</div>
+
+<div #viewer class="fixed inset-0 bg-black/95 flex items-center justify-center z-50 animate-fade-in" (click)="closeViewer()">
+  
+  <!-- Main Image Display & Tap Navigation Area -->
+  <div class="relative w-full h-full flex items-center justify-center" (click)="onImageAreaClick($event)">
+    <img [src]="currentImage()" alt="Viewing image {{currentIndex() + 1}}" class="max-w-full max-h-full object-contain select-none pointer-events-none" decoding="async">
+  </div>
+
+  <!-- Consolidated UI Control Bar -->
+  <div 
+    class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center justify-center gap-1 sm:gap-2 bg-black/50 backdrop-blur-md border border-white/10 rounded-full p-2 shadow-2xl"
+    (click)="$event.stopPropagation()">
+
+    <!-- Left Navigation -->
+    <button (click)="prevImage()" class="text-white hover:bg-white/10 rounded-full p-3 transition-colors duration-200" aria-label="Previous image">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+    </button>
+  
+    <!-- Counter -->
+    <div class="text-white text-lg font-mono tabular-nums px-2 sm:px-4 select-none">
+      {{ currentIndex() + 1 }} / {{ images().length }}
+    </div>
+
+    <!-- Right Navigation -->
+    <button (click)="nextImage()" class="text-white hover:bg-white/10 rounded-full p-3 transition-colors duration-200" aria-label="Next image">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+    </button>
+
+    <!-- Fullscreen Button -->
+    <button (click)="toggleFullscreen()" class="text-white hover:bg-white/10 rounded-full p-3 transition-colors duration-200" aria-label="Toggle fullscreen">
+      @if (!isFullscreen()) {
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 0h-4m4 0l-5-5" /></svg>
+      } @else {
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19v-4m0 0h4M15 19l-5-5M5 9V5m0 0h4M5 5l5 5m0 0l5 5m-5-5l-5 5" /></svg>
+      }
+    </button>
+    
+    <!-- Separator -->
+    <div class="h-6 w-px bg-white/20 mx-1"></div>
+
+    <!-- Close Button -->
+    <button (click)="closeViewer()" class="text-white hover:bg-white/10 rounded-full p-3 transition-colors duration-200" aria-label="Close viewer">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
+
+  </div>
+</div>
